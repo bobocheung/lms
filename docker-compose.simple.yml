@@ -1,0 +1,15 @@
+services:
+  # PHP 後端服務
+  lms-backend:
+    build: .
+    container_name: lms-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/var/www/html
+    working_dir: /var/www/html
+    command: >
+      sh -c "
+        composer install --no-dev --optimize-autoloader &&
+        php -S 0.0.0.0:8000 -t public
+      "

@@ -1,0 +1,304 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=ZCOOL+KuaiLe&display=swap');
+
+@layer base {
+  html {
+    font-family: 'Noto Sans TC', 'ZCOOL KuaiLe', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #faf8f3;
+    color: #2c3e50;
+    background-image:
+      /* 紙張紋理 */
+      radial-gradient(circle at 25% 25%, rgba(139, 90, 43, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(139, 90, 43, 0.05) 0%, transparent 50%),
+      /* 筆觸紋理 */
+      linear-gradient(45deg, transparent 49%, rgba(139, 90, 43, 0.02) 50%, transparent 51%);
+    background-size: 100px 100px, 150px 150px, 20px 20px;
+  }
+
+  /* 手帳風格的裝飾元素 */
+  .hand-drawn-border {
+    position: relative;
+  }
+
+  .hand-drawn-border::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: 
+      linear-gradient(45deg, #d1d5db, #9ca3af, #6b7280, #4b5563);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0.3;
+  }
+
+  /* 手帳風格的線條 */
+  .hand-drawn-line {
+    position: relative;
+  }
+
+  .hand-drawn-line::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: 
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 2px,
+        #4a90e2 2px,
+        #4a90e2 4px
+      );
+    border-radius: 1px;
+    transform: rotate(-0.5deg);
+  }
+
+  /* 文字截斷類別 */
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+}
+
+@layer components {
+  /* 手帳風格按鈕 */
+  .btn-hand-drawn {
+    @apply relative inline-flex items-center justify-center px-6 py-3 text-base font-medium transition-all duration-300 transform hover:scale-105 active:scale-95;
+    background: #ffffff;
+    border: 2px solid #d1d5db;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-family: 'ZCOOL KuaiLe', cursive;
+    position: relative;
+  }
+
+  .btn-hand-drawn::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    background: linear-gradient(45deg, #4a90e2, #ff9800, #e91e63);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0.1;
+  }
+
+  .btn-hand-drawn:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px) scale(1.02);
+  }
+
+  .btn-hand-drawn:active {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    transform: translateY(1px) scale(0.98);
+  }
+  
+  .btn-primary {
+    @apply btn-hand-drawn;
+    background: #4a90e2;
+    color: white;
+    border-color: #4a90e2;
+  }
+  
+  .btn-secondary {
+    @apply btn-hand-drawn;
+    background: #ff9800;
+    color: white;
+    border-color: #ff9800;
+  }
+  
+  .btn-danger {
+    @apply btn-hand-drawn;
+    background: #e91e63;
+    color: white;
+    border-color: #e91e63;
+  }
+
+  /* 手帳風格輸入框 */
+  .input-hand-drawn {
+    @apply block w-full px-4 py-3 border-2 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-base;
+    background: #ffffff;
+    border-color: #d1d5db;
+    font-family: 'ZCOOL KuaiLe', cursive;
+    box-shadow: 
+      inset 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+  
+  .input {
+    @apply input-hand-drawn;
+  }
+  
+  /* 手帳風格卡片 */
+  .card-hand-drawn {
+    @apply bg-white overflow-hidden shadow-lg border border-gray-200;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    position: relative;
+  }
+
+  .card-hand-drawn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(74, 144, 226, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .card {
+    @apply card-hand-drawn;
+  }
+
+  .card-body {
+    @apply p-6;
+  }
+
+  /* 手帳風格進度條 */
+  .progress-hand-drawn {
+    @apply w-full bg-gray-200 rounded-full h-3 overflow-hidden;
+    border: 1px solid #d1d5db;
+  }
+
+  .progress-hand-drawn::-webkit-progress-bar {
+    background: #e5e7eb;
+    border-radius: 8px;
+  }
+
+  .progress-hand-drawn::-webkit-progress-value {
+    background: linear-gradient(90deg, #4a90e2, #ff9800);
+    border-radius: 8px;
+    transition: width 0.3s ease;
+  }
+
+  /* 手帳風格徽章 */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply bg-green-100 text-green-800 border border-green-200;
+  }
+
+  .badge-warning {
+    @apply bg-yellow-100 text-yellow-800 border border-yellow-200;
+  }
+
+  .badge-danger {
+    @apply bg-red-100 text-red-800 border border-red-200;
+  }
+
+  .badge-info {
+    @apply bg-blue-100 text-blue-800 border border-blue-200;
+  }
+
+  /* 手帳風格側邊欄 */
+  .sidebar-hand-drawn-v2 {
+    @apply bg-white border-r border-gray-200 shadow-lg;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  }
+
+  /* 手帳風格導航項目 */
+  .nav-item-hand-drawn {
+    @apply flex items-center px-4 py-3 text-gray-700 rounded-lg transition-all duration-200 hover:bg-blue-50 hover:text-blue-700;
+    border-radius: 12px;
+    margin: 2px 8px;
+  }
+
+  .nav-item-hand-drawn.active {
+    @apply bg-blue-100 text-blue-800;
+    box-shadow: 0 2px 4px rgba(74, 144, 226, 0.15);
+  }
+
+  /* 手帳風格統計卡片 */
+  .stat-card-hand-drawn {
+    @apply bg-white p-6 rounded-xl shadow-md border border-gray-200;
+    background: linear-gradient(135deg, #e3f2fd, #ffffff);
+    border-radius: 16px;
+  }
+
+  /* 手帳風格日曆單元格 */
+  .calendar-cell-hand-drawn {
+    @apply bg-white border border-gray-200 p-4 rounded-lg text-center transition-all duration-200 hover:bg-blue-50;
+    border-radius: 12px;
+    min-height: 80px;
+  }
+
+  .calendar-cell-hand-drawn.today {
+    @apply bg-blue-100 border-blue-300;
+  }
+
+  .calendar-cell-hand-drawn.selected {
+    @apply bg-blue-200 border-blue-400;
+  }
+
+  /* 手帳風格標題 */
+  .title-hand-drawn {
+    @apply font-bold text-gray-900;
+    font-family: 'ZCOOL KuaiLe', cursive;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  /* 手帳風格裝飾 */
+  .decoration-doodle {
+    position: relative;
+  }
+
+  .decoration-doodle::after {
+    content: '✏️';
+    position: absolute;
+    top: -10px;
+    right: -20px;
+    font-size: 1.5rem;
+    opacity: 0.6;
+    transform: rotate(15deg);
+  }
+
+  /* 手帳風格圖標容器 */
+  .icon-hand-drawn {
+    @apply flex items-center justify-center rounded-full bg-blue-50 border-2 border-blue-200;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(74, 144, 226, 0.15);
+  }
+
+  /* 手帳風格紙張背景 */
+  .bg-paper-texture {
+    background-color: #faf8f3;
+    background-image:
+      radial-gradient(circle at 25% 25%, rgba(139, 90, 43, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(139, 90, 43, 0.03) 0%, transparent 50%);
+    background-size: 100px 100px, 150px 150px;
+  }
+}
